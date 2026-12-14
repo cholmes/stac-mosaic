@@ -147,18 +147,17 @@ if "--stac" in sys.argv:
 
     for path in examples:
         doc = json.loads(path.read_text())
-        # Every extension the document declares except this one, whose identifier
-        # URL only resolves once the repository is served on GitHub Pages.
-        others = [u for u in doc["stac_extensions"] if u != IDENTIFIER]
+        count = len(doc["stac_extensions"])
         try:
+            # No `extensions=` argument: this validates against every schema the
+            # document declares, this extension's served identifier included.
             pystac.validation.validate_dict(
                 doc,
                 stac_version=doc["stac_version"],
                 stac_object_type=doc["type"],
-                extensions=others,
             )
             check(True, f"examples/{path.name} is a valid STAC {doc['stac_version']}"
-                        f" {doc['type']} ({len(others)} other extension schemas)")
+                        f" {doc['type']} (core + {count} extension schemas)")
         except Exception as exc:  # noqa: BLE001 - report whatever pystac raises
             check(False, f"examples/{path.name} is a valid STAC {doc['stac_version']}"
                          f" {doc['type']}", str(exc)[:400])

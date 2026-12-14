@@ -602,17 +602,15 @@ byte-identical, that the schema is valid JSON Schema draft-07, that every
 example validates against it, and that 18 deliberately malformed documents are
 **rejected** — so a passing run means the schema discriminates rather than
 accepts everything. With `--stac` it additionally validates each example
-against the STAC 1.1.0 core schema for its type, together with every other
-extension the document declares (render, projection, raster, file, table,
-scientific, version, partition, portolan).
+against the STAC 1.1.0 core schema for its type together with *every* schema
+the document declares — this extension's served identifier included, alongside
+render, projection, raster, file, table, scientific, version, partition and
+portolan.
 
 ```bash
 pip install jsonschema pystac
 python3 scripts/validate.py --stac
 ```
-
-The extension's own identifier URL is excluded from the `--stac` pass until
-GitHub Pages serves it.
 
 ## Open questions
 
