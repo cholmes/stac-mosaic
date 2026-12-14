@@ -1,0 +1,446 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json",
+    "https://cholmes.github.io/stac-mosaic/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/render/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/version/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json"
+  ],
+  "id": "naip",
+  "title": "NAIP visualization COGs",
+  "description": "The two STAC GeoParquet index files of the NAIP visualization COGs: one item per hosted RGB JPEG Cloud-Optimized GeoTIFF quarter quad, and one per overview file. Each item gives the file's address, size, SHA-256, footprint, CRS and flight date, and the address relative to stac/ that the GDAL tile index stac/naip.gti.fgb uses to open the imagery in GDAL or QGIS as one mosaic. The imagery is not in this package; the indexes point to it at data.source.coop/nthh/naip/.",
+  "license": "other",
+  "version": "1.3.0",
+  "created": "2026-11-18T21:08:32Z",
+  "updated": "2026-11-18T00:00:00Z",
+  "mosaic:assets": [
+    "image"
+  ],
+  "mosaic:slice_property": "naip:year",
+  "mosaic:slice_type": "integer",
+  "mosaic:overlap": false,
+  "mosaic:default": {
+    "sortby": [
+      {
+        "field": "naip:year",
+        "direction": "desc"
+      },
+      {
+        "field": "datetime",
+        "direction": "desc"
+      }
+    ]
+  },
+  "renders": {
+    "natural": {
+      "title": "Natural color",
+      "assets": [
+        "image"
+      ],
+      "resampling": "bilinear"
+    }
+  },
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -125.15624999999999,
+          23.241346102386135,
+          -66.09375,
+          49.83798245308484
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2021-06-16T00:00:00Z",
+          "2025-11-17T00:00:00Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "naip:year": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "gsd": {
+      "minimum": 0.3,
+      "maximum": 0.6
+    }
+  },
+  "providers": [
+    {
+      "name": "USDA Farm Production and Conservation Business Center",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.fpacbc.usda.gov/"
+    },
+    {
+      "description": "Independent data processing and hosting on Source Cooperative.",
+      "name": "nthh",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://source.coop/nthh/naip"
+    }
+  ],
+  "sci:citation": "USDA Farm Production and Conservation Business Center. National Agriculture Imagery Program (NAIP), 2021 to 2025 flights, from s3://naip-analytic on AWS.",
+  "table:columns": [
+    {
+      "asset": "quads",
+      "name": "stac_version",
+      "type": "string"
+    },
+    {
+      "asset": "quads",
+      "name": "stac_extensions",
+      "type": "list<element: string>"
+    },
+    {
+      "asset": "quads",
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "asset": "quads",
+      "name": "collection",
+      "type": "string"
+    },
+    {
+      "asset": "quads",
+      "name": "geometry",
+      "type": "binary"
+    },
+    {
+      "asset": "quads",
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>"
+    },
+    {
+      "asset": "quads",
+      "name": "datetime",
+      "type": "timestamp[us, tz=UTC]"
+    },
+    {
+      "asset": "quads",
+      "name": "gsd",
+      "type": "double"
+    },
+    {
+      "asset": "quads",
+      "name": "naip:state",
+      "type": "string"
+    },
+    {
+      "asset": "quads",
+      "name": "naip:year",
+      "type": "int64"
+    },
+    {
+      "asset": "quads",
+      "name": "proj:code",
+      "type": "string"
+    },
+    {
+      "asset": "quads",
+      "name": "proj:epsg",
+      "type": "int64"
+    },
+    {
+      "asset": "quads",
+      "name": "proj:bbox",
+      "type": "list<element: double>"
+    },
+    {
+      "asset": "quads",
+      "name": "proj:shape",
+      "type": "list<element: int64>"
+    },
+    {
+      "asset": "quads",
+      "name": "proj:transform",
+      "type": "list<element: double>"
+    },
+    {
+      "asset": "quads",
+      "name": "links",
+      "type": "list<element: struct<href: string, rel: string, title: string>>"
+    },
+    {
+      "asset": "quads",
+      "name": "assets",
+      "type": "struct<image: struct<file:checksum: string, file:size: int64, href: string, roles: list<element: string>, title: string, type: string>>"
+    },
+    {
+      "asset": "quads",
+      "name": "naip:run",
+      "type": "string"
+    },
+    {
+      "asset": "quads",
+      "name": "naip:gti_location",
+      "type": "string"
+    },
+    {
+      "asset": "overviews",
+      "name": "stac_version",
+      "type": "string"
+    },
+    {
+      "asset": "overviews",
+      "name": "stac_extensions",
+      "type": "list<element: string>"
+    },
+    {
+      "asset": "overviews",
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "asset": "overviews",
+      "name": "collection",
+      "type": "string"
+    },
+    {
+      "asset": "overviews",
+      "name": "geometry",
+      "type": "binary"
+    },
+    {
+      "asset": "overviews",
+      "name": "bbox",
+      "type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>"
+    },
+    {
+      "asset": "overviews",
+      "name": "datetime",
+      "type": "timestamp[us, tz=UTC]"
+    },
+    {
+      "asset": "overviews",
+      "name": "start_datetime",
+      "type": "timestamp[us, tz=UTC]"
+    },
+    {
+      "asset": "overviews",
+      "name": "end_datetime",
+      "type": "timestamp[us, tz=UTC]"
+    },
+    {
+      "asset": "overviews",
+      "name": "gsd",
+      "type": "double"
+    },
+    {
+      "asset": "overviews",
+      "name": "naip:state",
+      "type": "string"
+    },
+    {
+      "asset": "overviews",
+      "name": "naip:year",
+      "type": "int64"
+    },
+    {
+      "asset": "overviews",
+      "name": "proj:code",
+      "type": "string"
+    },
+    {
+      "asset": "overviews",
+      "name": "proj:epsg",
+      "type": "int64"
+    },
+    {
+      "asset": "overviews",
+      "name": "proj:bbox",
+      "type": "list<element: double>"
+    },
+    {
+      "asset": "overviews",
+      "name": "proj:shape",
+      "type": "list<element: int64>"
+    },
+    {
+      "asset": "overviews",
+      "name": "proj:transform",
+      "type": "list<element: double>"
+    },
+    {
+      "asset": "overviews",
+      "name": "links",
+      "type": "list<element: struct<href: string, rel: string, title: string>>"
+    },
+    {
+      "asset": "overviews",
+      "name": "assets",
+      "type": "struct<image: struct<file:checksum: string, file:size: int64, href: string, roles: list<element: string>, title: string, type: string>>"
+    },
+    {
+      "asset": "overviews",
+      "name": "naip:gti_location",
+      "type": "string"
+    },
+    {
+      "asset": "overviews",
+      "name": "naip:quads",
+      "type": "int64"
+    }
+  ],
+  "item_assets": {
+    "image": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "RGB JPEG Cloud-Optimized GeoTIFF",
+      "roles": [
+        "data",
+        "visual"
+      ]
+    }
+  },
+  "assets": {
+    "overviews": {
+      "file:checksum": "1220f7778e5f098e1f9e406543c45dab1330c09384c54e8b29db09a638ae3804fcb6",
+      "file:size": 519918,
+      "href": "https://data.source.coop/nthh/naip/stac/naip-overviews.parquet",
+      "roles": [
+        "data"
+      ],
+      "title": "Overview file index (STAC GeoParquet)",
+      "type": "application/vnd.apache.parquet"
+    },
+    "overviews_fields": {
+      "file:checksum": "12201496f5f48a734902d8a62a8e6111981f1a0cd82cc451afec1c3f332a0f9f3887",
+      "file:size": 1776,
+      "href": "https://data.source.coop/nthh/naip/stac/naip-overviews.fields.json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "overviews field dictionary",
+      "type": "application/json"
+    },
+    "quads": {
+      "file:checksum": "12202252a109c699c24ac016fa86040f1322a1c9c312fbfb9c050d54bc74cbc90055",
+      "file:size": 45445261,
+      "href": "https://data.source.coop/nthh/naip/stac/naip.parquet",
+      "roles": [
+        "collection-mirror",
+        "metadata"
+      ],
+      "title": "Quarter-quad index (STAC GeoParquet)",
+      "type": "application/vnd.apache.parquet"
+    },
+    "quads_fields": {
+      "file:checksum": "1220d17314e53b2ae01da694325ed17e374f30c10c940ffa44065e5fc4efceeba9b3",
+      "file:size": 1607,
+      "href": "https://data.source.coop/nthh/naip/stac/naip.fields.json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "quads field dictionary",
+      "type": "application/json"
+    },
+    "thumbnail": {
+      "href": "https://nthh.github.io/data-publications/naip/presentation/thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "National overview of the lower 48, latest flight of each state, downsampled from overviews/national-latest.tif",
+      "file:size": 648798,
+      "file:checksum": "122093ac55f4e88847d3f96d377b8ca1c0a8cebe9a2bcb7fdc4fcac1ab18e973a5fd"
+    },
+    "overview_national": {
+      "href": "https://data.source.coop/nthh/naip/overviews/national-latest.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "visual",
+        "overview"
+      ],
+      "title": "National overview for drawing a map, latest flight of each state, about 306 m (not in the indexes package)",
+      "proj:code": "EPSG:3857",
+      "file:size": 38077264,
+      "file:checksum": "122085e9adc58c1aacddc637c6a6cbb1b2a03fcd758d33173f9778354c99b6c49f3a"
+    }
+  },
+  "links": [
+    {
+      "href": "https://registry.opendata.aws/naip/",
+      "rel": "via",
+      "title": "National Agriculture Imagery Program (NAIP) on AWS, s3://naip-analytic",
+      "type": "text/html"
+    },
+    {
+      "href": "https://registry.opendata.aws/naip/",
+      "rel": "license",
+      "type": "text/html"
+    },
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown"
+    },
+    {
+      "rel": "thumbnail",
+      "href": "https://nthh.github.io/data-publications/naip/presentation/thumbnail.png",
+      "type": "image/png",
+      "title": "National overview of the lower 48, latest flight of each state, downsampled from overviews/national-latest.tif"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/nthh/data-publications",
+      "title": "Repository",
+      "type": "text/html"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/nthh/data-publications/issues",
+      "title": "Issues",
+      "type": "text/html"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/nthh",
+      "title": "Hosting",
+      "type": "text/html"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/nthh.github.io/data-publications/naip/collection.json",
+      "title": "Browser view",
+      "type": "text/html"
+    },
+    {
+      "rel": "self",
+      "href": "https://nthh.github.io/data-publications/naip/collection.json",
+      "type": "application/json"
+    }
+  ]
+}

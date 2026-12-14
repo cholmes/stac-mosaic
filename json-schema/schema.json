@@ -1,0 +1,429 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cholmes.github.io/stac-mosaic/v0.1.0/schema.json#",
+  "title": "Mosaic Extension",
+  "description": "STAC Mosaic Extension for STAC Collections and STAC Catalogs: time slices, series of slice collections, and the default selection a client should draw.",
+  "type": "object",
+  "required": [
+    "stac_extensions",
+    "type"
+  ],
+  "properties": {
+    "stac_extensions": {
+      "type": "array",
+      "contains": {
+        "const": "https://cholmes.github.io/stac-mosaic/v0.1.0/schema.json"
+      }
+    },
+    "type": {
+      "$comment": "The extension applies to Collections and to a Catalog acting as a series root. It defines no Item fields.",
+      "type": "string",
+      "enum": [
+        "Catalog",
+        "Collection"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$comment": "A STAC Collection: a sliced collection, a member of a series, a series root, or a selection-only collection.",
+      "type": "object",
+      "required": [
+        "type",
+        "mosaic:assets"
+      ],
+      "properties": {
+        "type": {
+          "const": "Collection"
+        },
+        "assets": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/asset_fields"
+          }
+        },
+        "item_assets": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/asset_fields"
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "mosaic:slice_property"
+          ]
+        },
+        {
+          "required": [
+            "mosaic:slice"
+          ]
+        },
+        {
+          "required": [
+            "mosaic:series"
+          ]
+        },
+        {
+          "required": [
+            "mosaic:default"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "$ref": "#/definitions/collection_fields"
+        },
+        {
+          "$ref": "#/definitions/slice_dependencies"
+        },
+        {
+          "$ref": "#/definitions/slice_type_match"
+        }
+      ]
+    },
+    {
+      "$comment": "A STAC Catalog acting as the root of a series of slice collections.",
+      "type": "object",
+      "required": [
+        "type",
+        "mosaic:series",
+        "mosaic:slice_type"
+      ],
+      "properties": {
+        "type": {
+          "const": "Catalog"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/catalog_fields"
+        },
+        {
+          "$ref": "#/definitions/slice_type_match"
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "mosaic:assets": {
+      "$comment": "Item asset keys, in publisher preference order. Resolved against item_assets, not against the collection's own assets.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "mosaic:slice_property": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mosaic:slice_type": {
+      "type": "string",
+      "enum": [
+        "integer",
+        "string",
+        "date",
+        "datetime"
+      ]
+    },
+    "mosaic:slice": {
+      "type": [
+        "string",
+        "integer"
+      ]
+    },
+    "mosaic:series": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mosaic:overlap": {
+      "type": "boolean"
+    },
+    "mosaic:default": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "slice": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "filter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "filter-lang": {
+          "const": "cql2-text"
+        },
+        "sortby": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "field"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "dependencies": {
+        "filter-lang": [
+          "filter"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "collection_fields": {
+      "type": "object",
+      "properties": {
+        "mosaic:assets": {
+          "$ref": "#/definitions/mosaic:assets"
+        },
+        "mosaic:slice_property": {
+          "$ref": "#/definitions/mosaic:slice_property"
+        },
+        "mosaic:slice_type": {
+          "$ref": "#/definitions/mosaic:slice_type"
+        },
+        "mosaic:slice": {
+          "$ref": "#/definitions/mosaic:slice"
+        },
+        "mosaic:series": {
+          "$ref": "#/definitions/mosaic:series"
+        },
+        "mosaic:overlap": {
+          "$ref": "#/definitions/mosaic:overlap"
+        },
+        "mosaic:default": {
+          "$ref": "#/definitions/mosaic:default"
+        }
+      },
+      "patternProperties": {
+        "^(?!mosaic:)": {}
+      },
+      "additionalProperties": false
+    },
+    "catalog_fields": {
+      "$comment": "A series root states series-wide facts. It carries neither mosaic:slice_property nor mosaic:slice, which belong to the collections themselves.",
+      "type": "object",
+      "properties": {
+        "mosaic:series": {
+          "$ref": "#/definitions/mosaic:series"
+        },
+        "mosaic:slice_type": {
+          "$ref": "#/definitions/mosaic:slice_type"
+        },
+        "mosaic:assets": {
+          "$ref": "#/definitions/mosaic:assets"
+        },
+        "mosaic:overlap": {
+          "$ref": "#/definitions/mosaic:overlap"
+        },
+        "mosaic:default": {
+          "$ref": "#/definitions/mosaic:default"
+        }
+      },
+      "patternProperties": {
+        "^(?!mosaic:)": {}
+      },
+      "additionalProperties": false
+    },
+    "asset_fields": {
+      "$comment": "Only mosaic:slice may appear on an asset, naming the slice the asset depicts.",
+      "type": "object",
+      "properties": {
+        "mosaic:slice": {
+          "$ref": "#/definitions/mosaic:slice"
+        }
+      },
+      "patternProperties": {
+        "^(?!mosaic:)": {}
+      },
+      "additionalProperties": false
+    },
+    "slice_dependencies": {
+      "type": "object",
+      "dependencies": {
+        "mosaic:slice_property": {
+          "$comment": "A sliced collection types its slice values, and in v0.1.0 is not itself a slice of a series.",
+          "required": [
+            "mosaic:slice_type"
+          ],
+          "not": {
+            "required": [
+              "mosaic:slice"
+            ]
+          }
+        },
+        "mosaic:slice": {
+          "$comment": "A series member names its series and types its slice value.",
+          "required": [
+            "mosaic:slice_type",
+            "mosaic:series"
+          ]
+        }
+      }
+    },
+    "slice_type_match": {
+      "$comment": "The JSON type and lexical shape of a slice value follow mosaic:slice_type. Asset-level mosaic:slice is not checked here; see 'What a JSON Schema cannot check'.",
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "mosaic:slice_type"
+            ],
+            "properties": {
+              "mosaic:slice_type": {
+                "const": "integer"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mosaic:slice": {
+                "type": "integer"
+              },
+              "mosaic:default": {
+                "properties": {
+                  "slice": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "const": "latest"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "mosaic:slice_type"
+            ],
+            "properties": {
+              "mosaic:slice_type": {
+                "const": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mosaic:slice": {
+                "type": "string"
+              },
+              "mosaic:default": {
+                "properties": {
+                  "slice": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "mosaic:slice_type"
+            ],
+            "properties": {
+              "mosaic:slice_type": {
+                "const": "date"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mosaic:slice": {
+                "$ref": "#/definitions/rfc3339_full_date"
+              },
+              "mosaic:default": {
+                "properties": {
+                  "slice": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/rfc3339_full_date"
+                      },
+                      {
+                        "const": "latest"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "mosaic:slice_type"
+            ],
+            "properties": {
+              "mosaic:slice_type": {
+                "const": "datetime"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mosaic:slice": {
+                "$ref": "#/definitions/rfc3339_date_time"
+              },
+              "mosaic:default": {
+                "properties": {
+                  "slice": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/rfc3339_date_time"
+                      },
+                      {
+                        "const": "latest"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rfc3339_full_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "rfc3339_date_time": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    }
+  }
+}

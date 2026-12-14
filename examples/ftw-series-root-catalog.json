@@ -1,0 +1,99 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://cholmes.github.io/stac-mosaic/v0.1.0/schema.json"
+  ],
+  "id": "raster",
+  "title": "FTW Global (2nd Edition) — Field & boundary probability rasters",
+  "description": "Per-year collections of two-band field and boundary probability Cloud-Optimized GeoTIFFs at 2.5 m, derived from Sentinel-2 imagery. The 2018–2025 collections use the updated processing recipe, and the 2017 collection retains the earlier release. Each year collection lists its own provenance and assets.",
+  "mosaic:series": "ftw-global-2e-raster",
+  "mosaic:slice_type": "integer",
+  "mosaic:assets": [
+    "data"
+  ],
+  "mosaic:overlap": false,
+  "mosaic:default": {
+    "slice": "latest"
+  },
+  "links": [
+    {
+      "href": "../catalog.json",
+      "rel": "root",
+      "title": "Fields of the World — Global Data",
+      "type": "application/json"
+    },
+    {
+      "href": "../catalog.json",
+      "rel": "parent",
+      "type": "application/json"
+    },
+    {
+      "href": "./README.md",
+      "rel": "describedby",
+      "title": "Raster tree README",
+      "type": "text/markdown"
+    },
+    {
+      "href": "./AGENTS.md",
+      "rel": "agents",
+      "title": "Raster tree agent guide",
+      "type": "text/markdown"
+    },
+    {
+      "href": "./2017/collection.json",
+      "rel": "child",
+      "title": "FTW Global — Field & Boundary Probabilities 2017 (COG)",
+      "type": "application/json"
+    },
+    {
+      "href": "./2018/collection.json",
+      "rel": "child",
+      "title": "FTW Global — Field & Boundary Probabilities 2018 (COG)",
+      "type": "application/json"
+    },
+    {
+      "href": "./2019/collection.json",
+      "rel": "child",
+      "title": "FTW Global — Field & Boundary Probabilities 2019 (COG)",
+      "type": "application/json"
+    },
+    {
+      "href": "./2020/collection.json",
+      "rel": "child",
+      "title": "FTW Global — Field & Boundary Probabilities 2020 (COG)",
+      "type": "application/json"
+    },
+    {
+      "href": "./2021/collection.json",
+      "rel": "child",
+      "title": "FTW Global — Field & Boundary Probabilities 2021 (COG)",
+      "type": "application/json"
+    },
+    {
+      "href": "./2022/collection.json",
+      "rel": "child",
+      "title": "FTW Global — Field & Boundary Probabilities 2022 (COG)",
+      "type": "application/json"
+    },
+    {
+      "href": "./2023/collection.json",
+      "rel": "child",
+      "title": "FTW Global — Field & Boundary Probabilities 2023 (COG)",
+      "type": "application/json"
+    },
+    {
+      "href": "./2024/collection.json",
+      "rel": "child",
+      "title": "FTW Global — Field & Boundary Probabilities 2024 (COG)",
+      "type": "application/json"
+    },
+    {
+      "href": "./2025/collection.json",
+      "rel": "child",
+      "title": "FTW Global — Field & Boundary Probabilities 2025 (COG)",
+      "type": "application/json"
+    }
+  ]
+}
